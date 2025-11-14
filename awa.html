@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>么么酱的服务器</title>
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#43A047', // 简约绿色主色调
+            secondary: '#FFB74D', // 辅助色-橙色
+            dark: '#1E293B',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      .card-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+      }
+    }
+  </style>
+  
+  <!-- 基础样式 -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAFAFA;
+    }
+  </style>
+</head>
+
+<body class="text-dark">
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm border-b border-gray-200">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-minecraft text-2xl text-primary" aria-hidden="true"></i>
+        <h1 class="text-xl font-bold text-primary">么么酱的服务器</h1>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-toggle" class="md:hidden text-dark p-2">
+        <i class="fa fa-bars text-xl" aria-hidden="true"></i>
+      </button>
+      
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="#mods" class="text-gray-700 hover:text-primary transition-colors font-medium">
+          MOD下载
+        </a>
+        <a href="#members" class="text-gray-700 hover:text-primary transition-colors font-medium">
+          人员名单
+        </a>
+        <a href="#machines" class="text-gray-700 hover:text-primary transition-colors font-medium">
+          机器列表
+        </a>
+      </nav>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100">
+      <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+        <a href="#mods" class="py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          MOD下载
+        </a>
+        <a href="#members" class="py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          人员名单
+        </a>
+        <a href="#machines" class="py-2 text-gray-700 hover:text-primary transition-colors font-medium">
+          机器列表
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 md:py-12">
+    <!-- 英雄区域 -->
+    <section class="mb-16 text-center">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-[clamp(2rem,5vw,3rem)] font-bold text-dark mb-6">
+          欢迎来到么么酱的生电服务器
+        </h2>
+        <p class="text-gray-600 text-lg md:text-xl mb-8 text-balance">
+          探索无限可能，打造自动化帝国，与好友一起体验我的世界生电玩法的极致乐趣
+        </p>
+        
+        <!-- 服务器状态 -->
+        <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-10">
+          <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 flex items-center space-x-2">
+            <i class="fa fa-check-circle text-green-500" aria-hidden="true"></i>
+            <span class="text-gray-700">服务器状态: <span class="font-semibold text-primary">在线</span></span>
+          </div>
+          <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 flex items-center space-x-2">
+            <i class="fa fa-users text-blue-500" aria-hidden="true"></i>
+            <span class="text-gray-700">在线人数: <span class="font-semibold text-primary">12/20</span></span>
+          </div>
+          <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200 flex items-center space-x-2">
+            <i class="fa fa-server text-gray-500" aria-hidden="true"></i>
+            <span class="text-gray-700 font-semibold">IP: mc.memejiang.com</span>
+          </div>
+        </div>
+        
+        <!-- 核心功能按钮组 -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#mods" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-colors shadow-sm">
+            <i class="fa fa-download mr-2" aria-hidden="true"></i>MOD下载
+          </a>
+          <a href="#members" class="bg-white hover:bg-gray-50 text-primary border border-primary font-medium py-3 px-8 rounded-lg transition-colors shadow-sm">
+            <i class="fa fa-list mr-2" aria-hidden="true"></i>人员名单
+          </a>
+          <a href="#machines" class="bg-white hover:bg-gray-50 text-primary border border-primary font-medium py-3 px-8 rounded-lg transition-colors shadow-sm">
+            <i class="fa fa-cogs mr-2" aria-hidden="true"></i>机器列表
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务器特色 -->
+    <section class="mb-16">
+      <div class="max-w-4xl mx-auto">
+        <h3 class="text-2xl md:text-3xl font-bold text-center mb-10">服务器特色</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-lg border border-gray-200 card-hover">
+            <div class="text-primary text-3xl mb-4">
+              <i class="fa fa-bolt" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-3">生电玩法</h4>
+            <p class="text-gray-600">
+              专注于自动化生产、红石机械、资源优化，打造高效的生电系统。
+            </p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg border border-gray-200 card-hover">
+            <div class="text-primary text-3xl mb-4">
+              <i class="fa fa-shield" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-3">稳定安全</h4>
+            <p class="text-gray-600">
+              高性能服务器硬件，专业运维团队，24/7在线监控，确保游戏体验流畅稳定，数据安全有保障。
+            </p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-lg border border-gray-200 card-hover">
+            <div class="text-primary text-3xl mb-4">
+              <i class="fa fa-users" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-3">友好社区</h4>
+            <p class="text-gray-600">
+              活跃的玩家社区，乐于助人的管理员，定期举办活动，新手指导，让你快速融入服务器大家庭。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOD下载区域 -->
+    <section id="mods" class="mb-16 scroll-mt-20">
+      <div class="max-w-4xl mx-auto bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+        <div class="p-6 md:p-8">
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-download text-primary mr-3" aria-hidden="true"></i>
+            MOD下载
+          </h3>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h4 class="text-lg font-semibold mb-4 text-gray-800">必备MOD列表</h4>
+              <ul class="space-y-3">
+                <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Create (机械动力)</span>
+                  <a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">
+                    下载 <i class="fa fa-arrow-right ml-1" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Immersive Engineering (沉浸工程)</span>
+                  <a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">
+                    下载 <i class="fa fa-arrow-right ml-1" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Thermal Series (热力系列)</span>
+                  <a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">
+                    下载 <i class="fa fa-arrow-right ml-1" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Applied Energistics 2 (应用能源2)</span>
+                  <a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">
+                    下载 <i class="fa fa-arrow-right ml-1" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">JEI (物品管理器)</span>
+                  <a href="#" class="text-primary hover:text-primary/80 transition-colors font-medium">
+                    下载 <i class="fa fa-arrow-right ml-1" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 class="text-lg font-semibold mb-4 text-gray-800">安装说明</h4>
+              <div class="space-y-4 text-gray-700">
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-1">1. 基础要求</h5>
+                  <p>Minecraft 1.20.4 | fabric | 至少4GB内存</p>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-gray-800 mb-1">2. 安装步骤</h5>
+                  <ol class="list-decimal list-inside space-y-1 pl-2">
+                    <li>安装1.20.4对应版本的fabric</li>
+                    <li>下载所有必备MOD</li>
+                    <li>将MOD文件放入 .minecraft/mods 文件夹</li>
+                    <li>启动游戏，选择对应版本</li>
+                    <li>输入服务器IP连接</li>
+                  </ol>
+                </div>
+                <div class="pt-2">
+                  <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-sm">
+                    <i class="fa fa-compress mr-1" aria-hidden="true"></i> 下载完整整合包
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 人员名单区域 -->
+    <section id="members" class="mb-16 scroll-mt-20">
+      <div class="max-w-5xl mx-auto">
+        <h3 class="text-2xl font-bold mb-8 text-center">
+          <i class="fa fa-users text-primary mr-3" aria-hidden="true"></i>
+          人员名单
+        </h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- 管理员 -->
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-red-100 text-red-500 rounded-full mb-2">
+                <i class="fa fa-crown text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">么么酱</h4>
+              <p class="text-red-500 text-sm font-medium">服务器主理人</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 每天 19:00-23:00</p>
+              <p>负责: 服务器管理、插件维护</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-orange-100 text-orange-500 rounded-full mb-2">
+                <i class="fa fa-star text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小红</h4>
+              <p class="text-orange-500 text-sm font-medium">管理员</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 周末全天</p>
+              <p>负责: 玩家管理、活动策划</p>
+            </div>
+          </div>
+          
+          <!-- 建筑师 -->
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-blue-100 text-blue-500 rounded-full mb-2">
+                <i class="fa fa-building text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小明</h4>
+              <p class="text-blue-500 text-sm font-medium">建筑师</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 每晚 20:00-24:00</p>
+              <p>负责: 服务器建筑、场景设计</p>
+            </div>
+          </div>
+          
+          <!-- 技术支持 -->
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-green-100 text-green-500 rounded-full mb-2">
+                <i class="fa fa-wrench text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小李</h4>
+              <p class="text-green-500 text-sm font-medium">技术支持</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 工作日 18:00-22:00</p>
+              <p>负责: MOD维护、技术咨询</p>
+            </div>
+          </div>
+          
+          <!-- 普通玩家 -->
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-gray-100 text-gray-500 rounded-full mb-2">
+                <i class="fa fa-user text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小张</h4>
+              <p class="text-gray-500 text-sm font-medium">资深玩家</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 不定时</p>
+              <p>专长: 红石机械、自动化</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-gray-100 text-gray-500 rounded-full mb-2">
+                <i class="fa fa-user text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小王</h4>
+              <p class="text-gray-500 text-sm font-medium">资深玩家</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 每晚 19:00-23:00</p>
+              <p>专长: 资源收集、农场建设</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-gray-100 text-gray-500 rounded-full mb-2">
+                <i class="fa fa-user text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold">小刘</h4>
+              <p class="text-gray-500 text-sm font-medium">新玩家</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>在线时间: 周末为主</p>
+              <p>专长: 学习中、积极提问</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-5 rounded-lg border border-gray-200 card-hover border-dashed border-primary/50">
+            <div class="text-center mb-3">
+              <div class="inline-block p-2 bg-primary/10 text-primary rounded-full mb-2">
+                <i class="fa fa-user-plus text-xl" aria-hidden="true"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-primary">空位</h4>
+              <p class="text-primary text-sm font-medium">等待你的加入</p>
+            </div>
+            <div class="text-center text-gray-600 text-sm">
+              <p>服务器还有 8 个空位</p>
+              <p>立即加入我们的大家庭!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 机器列表区域 -->
+    <section id="machines" class="mb-16 scroll-mt-20">
+      <div class="max-w-5xl mx-auto bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+        <div class="p-6 md:p-8">
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-cogs text-primary mr-3" aria-hidden="true"></i>
+            机器列表
+          </h3>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px]">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200">
+                  <th class="p-4 text-left font-semibold text-gray-800">机器名称</th>
+                  <th class="p-4 text-left font-semibold text-gray-800">MOD来源</th>
+                  <th class="p-4 text-left font-semibold text-gray-800">功能描述</th>
+                  <th class="p-4 text-left font-semibold text-gray-800">解锁条件</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">蒸汽发电机</td>
+                  <td class="p-4 text-primary">沉浸工程</td>
+                  <td class="p-4 text-gray-700">利用煤炭等燃料产生蒸汽发电</td>
+                  <td class="p-4">基础机械学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">Crusher (破碎机)</td>
+                  <td class="p-4 text-primary">热力膨胀</td>
+                  <td class="p-4 text-gray-700">将矿石粉碎成粉末，提高产量</td>
+                  <td class="p-4">初级工程学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">装配台</td>
+                  <td class="p-4 text-primary">机械动力</td>
+                  <td class="p-4 text-gray-700">自动化组装复杂机械部件</td>
+                  <td class="p-4">中级工程学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">能量导管</td>
+                  <td class="p-4 text-primary">应用能源2</td>
+                  <td class="p-4 text-gray-700">高效传输能量，无损耗</td>
+                  <td class="p-4">高级工程学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">量子储存单元</td>
+                  <td class="p-4 text-primary">应用能源2</td>
+                  <td class="p-4 text-gray-700">无限存储物品，节省空间</td>
+                  <td class="p-4">终极工程学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">自动化农场</td>
+                  <td class="p-4 text-primary">机械动力</td>
+                  <td class="p-4 text-gray-700">全自动种植、收割、加工农作物</td>
+                  <td class="p-4">农业自动化</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">精炼炉</td>
+                  <td class="p-4 text-primary">热力系列</td>
+                  <td class="p-4 text-gray-700">高效冶炼金属，减少燃料消耗</td>
+                  <td class="p-4">中级冶金学</td>
+                </tr>
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="p-4 font-medium">流体储罐</td>
+                  <td class="p-4 text-primary">通用机械</td>
+                  <td class="p-4 text-gray-700">大规模存储液体，支持管道连接</td>
+                  <td class="p-4">流体力学</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- 机器使用统计图表 -->
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <h4 class="text-lg font-semibold mb-3 text-gray-800">玩家常用机器TOP5</h4>
+              <canvas id="machineChart" height="220"></canvas>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <h4 class="text-lg font-semibold mb-3 text-gray-800">MOD使用分布</h4>
+              <canvas id="modChart" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务器统计 -->
+    <section class="mb-16">
+      <div class="max-w-5xl mx-auto bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+        <div class="p-6 md:p-8">
+          <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="fa fa-bar-chart text-primary mr-3" aria-hidden="true"></i>
+            服务器统计
+          </h3>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-gray-50 p-4 rounded-lg text-center">
+              <div class="text-3xl font-bold text-primary mb-1">20+</div>
+              <div class="text-gray-600">活跃玩家</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg text-center">
+              <div class="text-3xl font-bold text-primary mb-1">32</div>
+              <div class="text-gray-600">已安装MOD</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg text-center">
+              <div class="text-3xl font-bold text-primary mb-1">156</div>
+              <div class="text-gray-600">自动化机器</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg text-center">
+              <div class="text-3xl font-bold text-primary mb-1">180+</div>
+              <div class="text-gray-600">游戏天数</div>
+            </div>
+          </div>
+          
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <h4 class="text-lg font-semibold mb-3 text-gray-800">在线人数趋势</h4>
+            <canvas id="playerChart" height="250"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-50 border-t border-gray-200 py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+            <i class="fa fa-minecraft text-primary mr-2" aria-hidden="true"></i>么么酱的服务器
+          </h3>
+          <p class="text-gray-600 mb-4">
+            专注于我的世界生电玩法的优质服务器，打造极致的自动化游戏体验。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+              <i class="fa fa-qq" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+              <i class="fa fa-weixin" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-primary transition-colors text-xl">
+              <i class="fa fa-discord" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">快速链接</h3>
+          <ul class="space-y-2">
+            <li>
+              <a href="#mods" class="text-gray-600 hover:text-primary transition-colors flex items-center">
+                <i class="fa fa-angle-right mr-2" aria-hidden="true"></i>MOD下载
+              </a>
+            </li>
+            <li>
+              <a href="#members" class="text-gray-600 hover:text-primary transition-colors flex items-center">
+                <i class="fa fa-angle-right mr-2" aria-hidden="true"></i>人员名单
+              </a>
+            </li>
+            <li>
+              <a href="#machines" class="text-gray-600 hover:text-primary transition-colors flex items-center">
+                <i class="fa fa-angle-right mr-2" aria-hidden="true"></i>机器列表
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-600 hover:text-primary transition-colors flex items-center">
+                <i class="fa fa-angle-right mr-2" aria-hidden="true"></i>服务器规则
+              </a>
+            </li>
+            <li>
+              <a href="#" class="text-gray-600 hover:text-primary transition-colors flex items-center">
+                <i class="fa fa-angle-right mr-2" aria-hidden="true"></i>常见问题
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">联系我们</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-center">
+              <i class="fa fa-envelope mr-2 text-primary" aria-hidden="true"></i>
+              <span>contact@memejiang.com</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-server mr-2 text-primary" aria-hidden="true"></i>
+              <span>mc.memejiang.com</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-clock-o mr-2 text-primary" aria-hidden="true"></i>
+              <span>24/7 在线（维护时间除外）</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-200 mt-8 pt-6 text-center text-gray-500 text-sm">
+        <p>© 2025 么么酱的服务器 版权所有 | Minecraft 是 Mojang AB 的商标</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white p-3 rounded-full shadow-md opacity-0 invisible transition-all duration-300 z-50">
+    <i class="fa fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 返回顶部按钮
+    const backToTopButton = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.classList.remove('opacity-0', 'invisible');
+        backToTopButton.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopButton.classList.remove('opacity-100', 'visible');
+        backToTopButton.classList.add('opacity-0', 'invisible');
+      }
+    });
+    
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          // 关闭移动端菜单
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+          
+          targetElement.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 图表初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 图表全局配置
+      Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+      Chart.defaults.color = '#64748b';
+      
+      // 机器使用统计图表
+      const machineCtx = document.getElementById('machineChart').getContext('2d');
+      new Chart(machineCtx, {
+        type: 'bar',
+        data: {
+          labels: ['破碎机', '蒸汽发电机', '装配台', '自动化农场', '精炼炉'],
+          datasets: [{
+            label: '使用次数',
+            data: [128, 96, 78, 64, 52],
+            backgroundColor: 'rgba(67, 160, 71, 0.7)',
+            borderColor: 'rgba(67, 160, 71, 1)',
+            borderWidth: 1,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+      
+      // MOD使用分布图表
+      const modCtx = document.getElementById('modChart').getContext('2d');
+      new Chart(modCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['机械动力', '沉浸工程', '热力系列', '应用能源2', '其他'],
+          datasets: [{
+            data: [35, 25, 20, 15, 5],
+            backgroundColor: [
+              'rgba(67, 160, 71, 0.8)',
+              'rgba(255, 183, 77, 0.8)',
+              'rgba(59, 130, 246, 0.8)',
+              'rgba(139, 92, 246, 0.8)',
+              'rgba(100, 116, 139, 0.8)'
+            ],
+            borderColor: '#fff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: {
+                boxWidth: 12,
+                padding: 15
+              }
+            }
+          }
+        }
+      });
+      
+      // 在线人数趋势图表
+      const playerCtx = document.getElementById('playerChart').getContext('2d');
+      new Chart(playerCtx, {
+        type: 'line',
+        data: {
+          labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+          datasets: [{
+            label: '平均在线人数',
+            data: [5, 7, 6, 8, 15, 18, 12],
+            fill: true,
+            backgroundColor: 'rgba(67, 160, 71, 0.1)',
+            borderColor: 'rgba(67, 160, 71, 1)',
+            tension: 0.3,
+            pointBackgroundColor: 'rgba(67, 160, 71, 1)',
+            pointBorderColor: '#fff',
+            pointHoverRadius: 6,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            },
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
